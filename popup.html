@@ -40,6 +40,12 @@
   </label>
   <p class="hint">When on, a page that is not in any group goes to its rule group after it loads. Tabs already in a group are never moved.</p>
 
+  <label class="toggle">
+    <input type="checkbox" id="single-group">
+    <span>Do not auto-group if the group is open in another window</span>
+  </label>
+  <p class="hint">When on, auto-group does not make a second group with the same name in another window. The page stays there with no group. "Organize now" still groups it.</p>
+
   <h2>Rules <span id="save-state" class="hint"></span></h2>
   <p class="hint">A tab joins the first rule (from the top) whose word is part of the site name. "github" matches github.com and gist.github.com, but not githubstatus.com.</p>
   <p class="hint">With "Also match the tab title" on, a tab whose site matches no rule can join by a whole word in its title: "spring" matches "Spring Boot guide", but not "Springfield".</p>
