@@ -8,6 +8,7 @@ const NEW_RULE = "__new";
 const rulesList = document.getElementById("rules");
 const ruleTemplate = document.getElementById("rule-template");
 const autoToggle = document.getElementById("auto");
+const singleGroupToggle = document.getElementById("single-group");
 const saveState = document.getElementById("save-state");
 const statusBox = document.getElementById("status");
 const statusText = document.getElementById("status-text");
@@ -346,6 +347,7 @@ function deleteRule(row) {
 // Settings load before any handler is attached, so a late load cannot overwrite what you just changed.
 const settings = await loadSettings();
 autoToggle.checked = settings.autoOrganize;
+singleGroupToggle.checked = settings.singleGroup;
 vaultInput.value = settings.obsidianVault;
 folderInput.value = settings.obsidianFolder;
 for (const rule of settings.rules) {
@@ -387,15 +389,20 @@ statusClose.addEventListener("click", clearStatus);
 vaultInput.addEventListener("input", saveObsidianSoon);
 folderInput.addEventListener("input", saveObsidianSoon);
 
-autoToggle.addEventListener("change", async () => {
-  try {
-    await saveSettings({ autoOrganize: autoToggle.checked });
-    showStatus(autoToggle.checked ? "Auto-group is on." : "Auto-group is off.");
-  } catch (error) {
-    autoToggle.checked = !autoToggle.checked;
-    showStatus(`Could not save: ${error.message}`, { error: true });
-  }
-});
+function saveOnChange(toggle, key, name) {
+  toggle.addEventListener("change", async () => {
+    try {
+      await saveSettings({ [key]: toggle.checked });
+      showStatus(`${name} is ${toggle.checked ? "on" : "off"}.`);
+    } catch (error) {
+      toggle.checked = !toggle.checked;
+      showStatus(`Could not save: ${error.message}`, { error: true });
+    }
+  });
+}
+
+saveOnChange(autoToggle, "autoOrganize", "Auto-group");
+saveOnChange(singleGroupToggle, "singleGroup", "One group across windows");
 
 // Save anything still waiting when the popup closes.
 window.addEventListener("pagehide", () => {

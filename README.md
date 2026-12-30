@@ -11,6 +11,7 @@ Pigeontab (called Tab Organizer before version 3.9) is a Chrome extension that g
 - **Close duplicates.** Keeps one copy of each page across all windows: the tab you are looking at, else a pinned copy, else a grouped copy, else the first one.
 - **Close a group, and save it to Obsidian.** Makes a note with one link per tab, then closes the group.
 - **Auto-group new pages (optional).** A new page that is not in a group goes to its rule group after it loads. Tabs already in a group are never moved.
+- **No second group in another window (optional).** Auto-group leaves a page with no group if its group is already open in another window.
 - **Back up and restore rules.** "Back up or restore rules..." in the popup opens a page that exports your rules to a file and imports them again, for a backup or another computer. An import can be undone.
 - **Undo** for every action. Shortcut actions can be undone from the popup within 1 minute.
 - **Shortcuts:** `Alt+Shift+O` organizes, `Alt+Shift+M` merges windows. Change them at `chrome://extensions/shortcuts`.

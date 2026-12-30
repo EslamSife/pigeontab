@@ -4,6 +4,7 @@ export const COLORS = ["grey", "blue", "red", "yellow", "green", "pink", "purple
 
 export const DEFAULT_SETTINGS = {
   autoOrganize: false,
+  singleGroup: false,
   obsidianVault: "",
   obsidianFolder: "",
   rules: [
@@ -201,12 +202,21 @@ export async function organizeWindow(windowId) {
   return { movedCount, groupCount, unmatched };
 }
 
+async function isOpenOnlyInAnotherWindow(title, windowId) {
+  const sameName = (await chrome.tabGroups.query({})).filter((group) => group.title === title);
+  return sameName.length > 0 && sameName.every((group) => group.windowId !== windowId);
+}
+
+// With singleGroup on, a tab is left with no group rather than moved to the window that has the group,
+// because a tab that jumps to another window interrupts whoever is using it.
 export async function organizeNewTab(tab) {
   if (tab.pinned || tab.groupId !== NO_GROUP) return;
-  const { autoOrganize } = await chrome.storage.sync.get("autoOrganize");
+  const { autoOrganize, singleGroup } = await chrome.storage.sync.get(["autoOrganize", "singleGroup"]);
   if (!autoOrganize) return;
   const rule = findRule(tab, await loadUsableRules());
-  if (rule) await moveToGroup([tab], rule, tab.windowId);
+  if (!rule) return;
+  if (singleGroup && await isOpenOnlyInAnotherWindow(rule.name, tab.windowId)) return;
+  await moveToGroup([tab], rule, tab.windowId);
 }
 
 export async function ungroupWindow(windowId) {

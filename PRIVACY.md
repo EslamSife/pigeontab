@@ -12,7 +12,7 @@ Pigeontab has no servers. It does not send your data anywhere, does not use anal
 
 - **Tab addresses (URLs) and tab titles.** Pigeontab reads them to decide which group a tab belongs to and to find duplicate tabs. It never reads the content of web pages.
 - **Tab group names and colors.** It reads and changes them to organize your tabs.
-- **Your settings.** Your rules (group names, colors and site words), the auto-group switch, and your Obsidian vault and folder names.
+- **Your settings.** Your rules (group names, colors and site words), the auto-group switches, and your Obsidian vault and folder names.
 
 ## Where the data is kept
 
